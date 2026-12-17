@@ -1,0 +1,83 @@
+[
+  {
+    "id": "lake",
+    "title": "Before the Lake Wakes",
+    "subtitle": "在湖水醒来之前",
+    "level": "中级",
+    "topic": "自然",
+    "cover": "lake",
+    "intro": "天刚蒙蒙亮，一只小船划开了湖面的薄雾。跟随米娅的目光，看看清晨的湖上，究竟是谁最先醒来。",
+    "paragraphs": [
+      {
+        "en": "At five in the morning, Mia carried a wooden boat down to the lake with her grandfather. A thin layer of mist floated above the water. On the other side, the mountains were still blue in the early light.",
+        "zh": "清晨五点，米娅和爷爷一起把木船抬到湖边。一层薄雾飘在水面上。湖对面的群山在晨光中仍泛着蓝色。",
+        "word": "mist",
+        "ipa": "/mɪst/",
+        "meaning": "n. 薄雾",
+        "note": "a thin layer of mist 意为“一层薄雾”。layer 也可搭配 snow 或 dust，描述薄薄覆盖在表面的积雪或灰尘。",
+        "example": "The morning mist slowly lifted."
+      },
+      {
+        "en": "“If we are very quiet,” he whispered, “we might see the lake wake up.” Mia sat still as the boat began to drift away from the shore. For a long time, nothing seemed to move.",
+        "zh": "“如果我们足够安静，”爷爷轻声说，“也许能看到湖水醒来。”船开始从岸边缓缓漂走，米娅一动不动地坐着。过了许久，四周似乎毫无动静。",
+        "word": "drift",
+        "ipa": "/drɪft/",
+        "meaning": "v. 漂流，缓缓移动",
+        "note": "drift 强调随水流或风自然移动。drift away from the shore 表示小船没有人划，也慢慢离开了岸边。",
+        "example": "We watched a leaf drift down the river."
+      },
+      {
+        "en": "Then a silver fish broke the surface. Small circles spread across the water. Somewhere among the trees, a bird called twice. Mia heard a splash behind her and turned just in time to see a duck land.",
+        "zh": "忽然，一条银色的鱼跃出水面。一圈圈细小的波纹荡漾开来。树林里传来两声鸟鸣。身后扑通一声，米娅回头，正好看到一只鸭子落在水上。",
+        "word": "surface",
+        "ipa": "/ˈsɜːrfɪs/",
+        "meaning": "n. 表面，水面",
+        "note": "break the surface 在这里描写鱼破水而出的动作。surface 也可用作动词，表示浮出水面。",
+        "example": "The sun lit up the surface of the pond."
+      },
+      {
+        "en": "By the time the sun reached the top of the hill, the lake was full of sound. “Grandpa,” she said, “I think the lake was awake all along. We just needed time to notice.”",
+        "zh": "等太阳爬上山头，湖面已经热闹起来了。“爷爷，”她说，“我觉得湖一直醒着。只是我们需要时间去发现。”",
+        "word": "all along",
+        "ipa": "/ɔːl əˈlɔːŋ/",
+        "meaning": "adv. 一直，从一开始",
+        "note": "all along 常在发现真相时使用，强调情况从一开始就是如此。这里呼应了标题中“醒来”的比喻。",
+        "example": "The keys were in my pocket all along."
+      }
+    ],
+    "quiz": [
+      {"question":"Why did Grandpa ask Mia to be quiet?", "options":["To let the ducks sleep","To watch the lake wake up","To catch a fish"], "answer":1, "why":"第二段里，爷爷希望两人能安静地观察湖水醒来的过程。"},
+      {"question":"What did Mia realize at the end?", "options":["Life on the lake had been there all along.","Only sunlight could wake the birds.","The lake was quieter after sunrise."], "answer":0, "why":"米娅意识到，湖中的生命一直都很活跃，只是要仔细观察才能发现。"}
+    ]
+  },
+  {
+    "id":"cafe", "title":"A Coffee Shop Without Wi-Fi", "subtitle":"一家没有无线网络的咖啡馆", "level":"初级", "topic":"生活", "cover":"coffee",
+    "intro":"咖啡馆断网了，大家却坐得更久了。一张手绘地图让陌生人打开了话匣子。",
+    "paragraphs":[
+      {"en":"On Monday, the Wi-Fi stopped working at Ben’s coffee shop. Ben put a small sign on the door. He was afraid that people would leave, but most of them stayed.","zh":"周一，本的咖啡馆断网了。他在门上贴了一张小告示。他担心客人会离开，但大部分人都留了下来。","word":"sign","ipa":"/saɪn/","meaning":"n. 告示，标牌","note":"put a sign on the door 指把告示贴到门上。sign 作动词时有签名的意思。","example":"The sign says the shop is open."},
+      {"en":"A visitor asked how to get to the park. A woman drew a map on a paper bag. Then a boy added his favorite ice cream shop to the map. Soon everyone had a place to share.","zh":"一位游客问怎么去公园。一位女士在纸袋上画了一张地图。随后，一个男孩把自己最爱的冰激凌店加了上去。很快，每个人都有想分享的地方了。","word":"share","ipa":"/ʃer/","meaning":"v. 分享","note":"a place to share 表示想与他人分享的地方。share something with someone 指与某人分享某物。","example":"Can I share a story with you?"},
+      {"en":"The Wi-Fi was back on Tuesday. The map was still there, next to the door. Ben left a pen beside it.","zh":"周二，网络恢复了。那张地图仍然挂在门旁。本在旁边放了一支笔。","word":"beside","ipa":"/bɪˈsaɪd/","meaning":"prep. 在……旁边","note":"beside 与上一句中的 next to 意思相近，都可以描述位置。","example":"I sat beside my friend."}
+    ],
+    "quiz":[{"question":"What did the boy add to the map?","options":["A school","A park","An ice cream shop"],"answer":2,"why":"男孩在地图上标出了自己最爱的冰激凌店。"}]
+  },
+  {
+    "id":"sky", "title":"The Stars We Almost Missed", "subtitle":"那些差点错过的星光", "level":"中级", "topic":"自然", "cover":"stars",
+    "intro":"一次意外停电让一对姐弟重新认识了自家阳台上的夜空。",
+    "paragraphs":[
+      {"en":"When the lights went out, my brother and I took a blanket to the balcony. We had planned to watch a movie. Instead, we found ourselves looking up at a pale strip of sky between two buildings.","zh":"停电时，我和弟弟拿了一条毯子去阳台。原打算看电影的我们，却不知不觉抬头望向两栋楼之间一条浅色的天空。","word":"balcony","ipa":"/ˈbælkəni/","meaning":"n. 阳台","note":"on the balcony 表示在阳台上。这里的 to the balcony 表示动作的终点。","example":"Our balcony faces the sea."},
+      {"en":"At first I could count only three stars. As my eyes adjusted to the darkness, more and more appeared. My brother connected them with an imaginary line and drew a rabbit with one very long ear.","zh":"起初我只能数出三颗星星。随着眼睛适应黑暗，越来越多的星星出现了。弟弟用想象中的线把它们连起来，画出了一只长着一只超长耳朵的兔子。","word":"adjusted","ipa":"/əˈdʒʌstɪd/","meaning":"v. 适应了","note":"adjust to 后可接名词或动名词。这里用过去式，表示眼睛逐渐适应了黑暗。","example":"She adjusted to life in a new city."},
+      {"en":"A lamp came on across the street. Then our kitchen filled with light. We could hardly see the rabbit anymore, but neither of us wanted to go inside.","zh":"街对面的灯亮了，接着厨房也亮了。我们几乎看不见那只兔子了，但谁也不想进屋。","word":"hardly","ipa":"/ˈhɑːrdli/","meaning":"adv. 几乎不","note":"hardly 自带否定含义。could hardly see 表示勉强能看见。","example":"I could hardly hear his voice."}
+    ],
+    "quiz":[{"question":"Why did more stars become visible?","options":["The children moved upstairs.","Their eyes got used to the dark.","The kitchen light came on."],"answer":1,"why":"第二段说明眼睛逐渐适应了黑暗。"}]
+  },
+  {
+    "id":"train", "title":"The Long Way Home", "subtitle":"绕远的归途", "level":"高级", "topic":"旅行", "cover":"train",
+    "intro":"为了赶时间，伊芙总是搭快车回家。这一次，她决定搭上那趟站站停的慢车。",
+    "paragraphs":[
+      {"en":"For years, Eve had measured the distance between her apartment and her childhood home in minutes. The express train had reduced the journey to forty, leaving scarcely enough time to finish a chapter of her book.","zh":"多年来，伊芙一直以分钟衡量公寓与儿时故居之间的距离。快车将旅途缩短至四十分钟，她几乎读不完一章书。","word":"scarcely","ipa":"/ˈskersli/","meaning":"adv. 几乎不，勉强","note":"scarcely enough 强调数量或时间刚好够，甚至略有不足。","example":"There was scarcely enough room to turn around."},
+      {"en":"One afternoon, on an impulse, she boarded the local train. It wound its way through a succession of villages whose names she recognized from the return addresses on her grandmother’s letters.","zh":"一天下午，她心血来潮，登上了慢车。列车蜿蜒穿过一连串村庄，那些名字她都认得，外婆寄来的信上写过这些寄件地址。","word":"succession","ipa":"/səkˈseʃən/","meaning":"n. 一连串，接连","note":"a succession of 后接复数名词，强调事物依次出现。","example":"A succession of storms delayed the boats."},
+      {"en":"By the time she arrived, the landscape between the two stations had acquired a history. For once, she could describe the journey to her mother without mentioning how long it had taken.","zh":"抵达时，两站之间的风景已经有了历史的厚度。这一回，她终于能向母亲讲述旅程，而无须谈及花了多少时间。","word":"acquired","ipa":"/əˈkwaɪərd/","meaning":"v. 获得了，具有了","note":"acquire 除了表示获得物品，也能表示逐渐具备某种特质。这里指沿途风景在她心里有了故事。","example":"The town acquired a reputation for good food."}
+    ],
+    "quiz":[{"question":"What changed on Eve’s trip?","options":["She began to see the route through family memories.","She finally finished her book.","She found a faster train."],"answer":0,"why":"沿途村庄让她想起了外婆的信件，旅程有了时间长短以外的意义。"}]
+  }
+]
