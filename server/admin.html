@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青页阅读 · 后台</title>
+<style>
+  :root { --g:#008575; --bg:#f7faf8; --line:#d8e3de; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"PingFang SC",sans-serif; background:var(--bg); color:#1b2a27; }
+  header { display:flex; gap:12px; align-items:center; padding:12px 20px; background:#143936; color:#fff; }
+  header h1 { font-size:16px; margin:0; flex:1; }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  button, select, input, textarea { font:inherit; }
+  button { background:var(--g); color:#fff; border:0; border-radius:6px; padding:5px 12px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--g); border:1px solid var(--g); }
+  button.danger { background:var(--bad); }
+  input, select, textarea { border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+  textarea { width:100%; height:420px; font:12px/1.5 ui-monospace,Menlo,monospace; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tag { font-size:12px; padding:1px 8px; border-radius:10px; background:#e3f1ed; }
+  .tag.draft { background:#eee; color:#666; }
+  .msg { white-space:pre-wrap; font-size:13px; }
+  .msg.err { color:var(--bad); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>青页阅读 · 内容后台</h1>
+  <span id="who"></span>
+  <button class="ghost" id="logout">退出</button>
+</header>
+<main>
+  <div class="card" id="login">
+    <div class="row"><b>管理令牌</b>
+      <input id="token" type="password" size="40" placeholder="GREENLEAF_ADMIN_TOKEN" autocomplete="off">
+      <button id="enter">进入</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="row">
+        <b>合集</b><select id="col"></select>
+        <input id="q" placeholder="搜索 id / 标题 / 内容">
+        <button id="refresh" class="ghost">刷新</button>
+        <button id="newBtn">新建文章</button>
+        <button id="exportBtn" class="ghost">导出</button>
+      </div>
+      <div class="msg" id="feedInfo"></div>
+      <table>
+        <thead><tr><th>#</th><th>id</th><th>标题</th><th>级别</th><th>主题</th><th>段/题</th><th>状态</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="row"><b>批量导入</b>
+        <input type="file" id="file" accept=".json,.jsonl,application/json" multiple>
+        合集 <input id="impCol" value="default" size="12">
+        <label><input type="checkbox" id="impPub"> 直接发布</label>
+        <label><input type="checkbox" id="impRep"> 覆盖同 id</label>
+        <button id="impBtn">导入</button>
+        <button id="valBtn" class="ghost">仅校验</button>
+      </div>
+      <div class="msg" id="impMsg"></div>
+    </div>
+
+    <div class="card hidden" id="editor">
+      <div class="row"><b id="edTitle">编辑</b>
+        <button id="save">保存</button><button id="close" class="ghost">关闭</button></div>
+      <textarea id="json" spellcheck="false"></textarea>
+      <div class="msg" id="edMsg"></div>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let token = sessionStorage.getItem("token") || "";
+let editingId = null;
+
+async function api(method, path, body) {
+  const res = await fetch(path, {
+    method, headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { logout(); throw new Error("令牌无效"); }
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+function cell(tr, text) { const td = document.createElement("td"); td.textContent = text; tr.appendChild(td); return td; }
+function btn(label, cls, fn) {
+  const b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.onclick = fn; return b;
+}
+function say(el, text, err) { el.textContent = text; el.className = "msg" + (err ? " err" : ""); }
+function logout() { token = ""; sessionStorage.removeItem("token"); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+
+async function loadCollections(keep) {
+  const cols = await api("GET", "/admin/api/collections");
+  const sel = $("col"); const cur = keep || sel.value || "default";
+  sel.textContent = "";
+  const names = cols.map(c => c.name); if (!names.includes(cur)) names.unshift(cur);
+  for (const n of names) {
+    const o = document.createElement("option"); o.value = n;
+    const c = cols.find(x => x.name === n);
+    o.textContent = c ? `${n} (${c.published}/${c.total})` : n; sel.appendChild(o);
+  }
+  sel.value = cur;
+}
+async function loadList() {
+  const col = $("col").value;
+  const list = await api("GET", "/admin/api/articles?collection=" + encodeURIComponent(col) + "&q=" + encodeURIComponent($("q").value));
+  const body = $("rows"); body.textContent = "";
+  list.forEach((a, i) => {
+    const tr = document.createElement("tr");
+    cell(tr, i + 1); cell(tr, a.id); cell(tr, a.title); cell(tr, a.level); cell(tr, a.topic);
+    cell(tr, a.paragraphs + "/" + a.quiz);
+    const st = cell(tr, ""); const tag = document.createElement("span");
+    tag.className = "tag" + (a.published ? "" : " draft"); tag.textContent = a.published ? "已发布" : "草稿"; st.appendChild(tag);
+    const ops = cell(tr, "");
+    ops.append(
+      btn("编辑", "ghost", () => edit(a.id)),
+      " ",
+      btn(a.published ? "下架" : "发布", "ghost", async () => { await api("POST", `/admin/api/articles/${a.id}/publish`, { published: !a.published }); refresh(); }),
+      " ",
+      btn("上移", "ghost", async () => { await move(list, i, -1); }),
+      " ",
+      btn("删除", "danger", async () => { if (confirm("删除 " + a.id + "？")) { await api("DELETE", "/admin/api/articles/" + a.id); refresh(); } }),
+    );
+    body.appendChild(tr);
+  });
+  const status = (await api("GET", "/admin/api/status")).find(s => s.collection === col);
+  if (status) {
+    let t = `客户端将收到 ${status.served} 篇，${(status.bytes / 1024).toFixed(1)} KiB。地址：/${col === "default" ? "" : "c/" + col + "/"}articles.json`;
+    if (status.skipped.length) t += `\n超出客户端 100 篇 / 2 MiB 上限，未下发 ${status.skipped.length} 篇（按顺序靠后者被丢弃）。`;
+    say($("feedInfo"), t, status.skipped.length > 0);
+  } else say($("feedInfo"), "该合集暂无已发布文章，接口将返回 404。", false);
+}
+async function move(list, i, d) {
+  const j = i + d; if (j < 0 || j >= list.length) return;
+  const ids = list.map(a => a.id); [ids[i], ids[j]] = [ids[j], ids[i]];
+  await api("POST", "/admin/api/order", { collection: $("col").value, ids }); refresh();
+}
+async function refresh(keep) { await loadCollections(keep); await loadList(); }
+
+async function edit(id) {
+  const got = await api("GET", "/admin/api/articles/" + id);
+  editingId = id; $("json").value = JSON.stringify(got.article, null, 2);
+  $("edTitle").textContent = "编辑 " + id; say($("edMsg"), ""); $("editor").classList.remove("hidden");
+}
+$("newBtn").onclick = () => {
+  editingId = null;
+  $("json").value = JSON.stringify({ id: "", title: "", subtitle: "", level: "初级", topic: "", cover: "lake", intro: "",
+    paragraphs: [{ en: "", zh: "", word: "", ipa: "", meaning: "", note: "", example: "" }],
+    quiz: [{ question: "", options: ["", ""], answer: 0, why: "" }] }, null, 2);
+  $("edTitle").textContent = "新建文章（保存为草稿）"; say($("edMsg"), ""); $("editor").classList.remove("hidden");
+};
+$("close").onclick = () => $("editor").classList.add("hidden");
+$("save").onclick = async () => {
+  try {
+    const obj = JSON.parse($("json").value);
+    const col = $("col").value;
+    const r = await api("PUT", `/admin/api/articles/${encodeURIComponent(obj.id)}` + (editingId ? "" : "?collection=" + encodeURIComponent(col)), obj);
+    say($("edMsg"), r.result === "added" ? "已创建（草稿）" : "已保存"); editingId = obj.id; refresh($("col").value);
+  } catch (e) { say($("edMsg"), e.message, true); }
+};
+
+async function readFiles() {
+  const items = [];
+  for (const f of $("file").files) {
+    const text = await f.text();
+    if (f.name.endsWith(".jsonl")) text.split("\n").filter(l => l.trim()).forEach(l => items.push(JSON.parse(l)));
+    else { const d = JSON.parse(text); Array.isArray(d) ? items.push(...d) : items.push(d); }
+  }
+  return items;
+}
+$("impBtn").onclick = async () => {
+  try {
+    const items = await readFiles();
+    if (!items.length) return say($("impMsg"), "请先选择文件", true);
+    const q = `?collection=${encodeURIComponent($("impCol").value)}&publish=${$("impPub").checked ? 1 : 0}&replace=${$("impRep").checked ? 1 : 0}`;
+    const r = await api("POST", "/admin/api/import" + q, items);
+    let t = `新增 ${r.added}，覆盖 ${r.replaced}，跳过已存在 ${r.skipped}，无效 ${r.errors.length}`;
+    t += r.errors.slice(0, 30).map(e => `\n#${e.index} ${e.id || ""}: ${e.error}`).join("");
+    say($("impMsg"), t, r.errors.length > 0); refresh($("impCol").value);
+  } catch (e) { say($("impMsg"), e.message, true); }
+};
+$("valBtn").onclick = async () => {
+  try {
+    const r = await api("POST", "/admin/api/validate", await readFiles());
+    say($("impMsg"), `共 ${r.checked} 篇，无效 ${r.errors.length}` + r.errors.slice(0, 30).map(e => `\n#${e.index}: ${e.error}`).join(""), r.errors.length > 0);
+  } catch (e) { say($("impMsg"), e.message, true); }
+};
+$("exportBtn").onclick = async () => {
+  const data = await api("GET", "/admin/api/export?collection=" + encodeURIComponent($("col").value));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+  a.download = $("col").value + ".json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("col").onchange = loadList; $("refresh").onclick = () => refresh();
+$("q").onkeydown = e => { if (e.key === "Enter") loadList(); };
+$("logout").onclick = logout;
+$("enter").onclick = async () => {
+  token = $("token").value.trim(); $("token").value = "";
+  try {
+    await api("GET", "/admin/api/collections"); sessionStorage.setItem("token", token);
+    $("login").classList.add("hidden"); $("app").classList.remove("hidden"); await refresh();
+  } catch (e) { say($("loginMsg"), e.message, true); }
+};
+if (token) { $("login").classList.add("hidden"); $("app").classList.remove("hidden"); refresh().catch(logout); }
+</script>
+</body>
+</html>
